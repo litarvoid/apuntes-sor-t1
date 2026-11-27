@@ -65,7 +65,7 @@
 
 🔗 **Enlaces**
 
-- Vídeo de esta fase: https://youtu.be/Q61_UQE6z1g
+- Vídeo de esta fase: https://youtu.be/JpKrCyFcFW4?si=SilqLdHQfwHWeQTF
 - Playlist: B1_Entorno https://www.youtube.com/playlist?list=PLYcyy4R1y02A
     
 
