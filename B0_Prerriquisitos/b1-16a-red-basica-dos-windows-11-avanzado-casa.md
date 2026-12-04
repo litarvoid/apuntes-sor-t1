@@ -20,15 +20,29 @@ Montar dos máquinas virtuales con Windows 11 Pro en VirtualBox a partir de una 
 - `New-NetRoute -InterfaceAlias "Ethernet" -DestinationPrefix "0.0.0.0/0" -NextHop 192.168.100.1` — configura la puerta de enlace predeterminada (`192.168.100.1`).
 - `Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses @("1.1.1.1","8.8.8.8")` — establece los servidores DNS principal (`1.1.1.1`) y secundario (`8.8.8.8`).
 
-| Dato                   | W11-SRV                                      | W11-CLI                                       |
-| :--------------------- | :------------------------------------------- | :-------------------------------------------- |
-| SID del equipo         | (completar con el SID de W11-SRV)            | (completar con el SID de W11-CLI)             |
-| Dirección IP           | `192.168.100.10`                             | 192.168.100.20                                |
-| Máscara                | `255.255.255.0`                              | `255.255.255.0`                               |
-| Puerta de enlace       | `192.168.100.1`                              | `192.168.100.1`                               |
-| Servidor DNS           | `1.1.1.1`, `8.8.8.8`                         | `1.1.1.1`, `8.8.8.8`                          |
-| Servidor DHCP          | No aplica (IP estática; DHCP habilitado: no) | `No aplica (IP estática; DHCP habilitado: no) |
-| Dirección física (MAC) | `08-00-27-F2-2F-E4`                          | 08-00-27-91-1A-B9                             |
+| Dato                   | W11-SRV                                      | W11-CLI                                       |     |
+| :--------------------- | :------------------------------------------- | :-------------------------------------------- | --- |
+| SID del equipo         | (completar con el SID de W11-SRV)            | (completar con el SID de W11-CLI)             |     |
+| Dirección IP           | `192.168.100.10`                             | 192.168.100.20                                |     |
+| Máscara                | `255.255.255.0`                              | `255.255.255.0`                               |     |
+| Puerta de enlace       | `192.168.100.1`                              | `192.168.100.1`                               |     |
+| Servidor DNS           | `1.1.1.1`, `8.8.8.8`                         | `1.1.1.1`, `8.8.8.8`                          |     |
+| Servidor DHCP          | No aplica (IP estática; DHCP habilitado: no) | `No aplica (IP estática; DHCP habilitado: no) |     |
+| Dirección física (MAC) | `08-00-27-F2-2F-E4`                          | 08-00-27-91-1A-B9                             |     |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ![[Pasted image 20261204122355.png]]
 ![[Pasted image 20261204122415.png]]
 🛠️ Qué he hecho
