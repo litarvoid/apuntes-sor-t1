@@ -30,10 +30,10 @@ Montar dos máquinas virtuales con Windows 11 Pro en VirtualBox a partir de una 
 | Servidor DHCP          | No aplica (IP estática; DHCP habilitado: no) | `No aplica (IP estática; DHCP habilitado: no) |     |
 | Dirección física (MAC) | `08-00-27-F2-2F-E4`                          | 08-00-27-91-1A-B9                             |     |
 
-![W11-SRV](Pasted%20image%2020261204122355.png)
 
 
-![W11-CLI](Pasted%20image%2020261204122415.png)
+
+
 
 
 
