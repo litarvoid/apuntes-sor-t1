@@ -68,6 +68,41 @@ Crear una Red NAT aislada con salida a Internet (`B1_LAB`, `192.168.100.0/24`) e
 9. **La Red NAT `B1_LAB` no venía dentro de los OVA. ¿Por qué? ¿Por qué hay que crearla antes de importar?**
    Porque un archivo OVA empaqueta únicamente la configuración hardware y el disco duro de la máquina virtual, mientras que la Red NAT es una infraestructura externa propia de la configuración global de VirtualBox (igual que el router de casa no viene dentro de la caja de un portátil nuevo). Hay que crearla antes de importar para que, al traer las VM, exista ya la red `B1_LAB` donde conectar sus tarjetas virtuales.
 
+
+
+### Tabla de configuración de red (Datos reales de mis VM)
+
+| Dato | `b1-w11-srv` (Servidor) | `b1-w11-cli` (Cliente) |
+| :--- | :--- | :--- |
+| **SID del equipo** | `3826842876-2079159875-1676358676` *(completo: `S-1-5-21-3826842876-2079159875-1676358676-1001`)* | `4230143335-511796793-779802773` *(completo: `S-1-5-21-4230143335-511796793-779802773-1001`)* |
+| **Dirección IP (DHCP inicial)** | `192.168.100.3` *(tras Paso 8 fija: `192.168.100.10`)* | `192.168.100.4` |
+| **Máscara** | `255.255.255.0` | `255.255.255.0` |
+| **Puerta de enlace** | `192.168.100.1` | `192.168.100.1` |
+| **Servidor DNS** | `10.239.3.7` / `10.239.3.8` | `10.239.3.7` / `10.239.3.8` |
+| **Servidor DHCP** | `192.168.100.2` *(en Paso 8 desaparece al fijar IP)* | `192.168.100.2` |
+| **Dirección física (MAC)** | `08-00-27-D9-5F-30` | `08-00-27-A9-AE-3C` |
+
+⌨️ **Comandos y pasos importantes**
+- `hostname` — Comprueba el nombre interno del equipo en red (`b1-w11-srv` y `b1-w11-cli`).
+- `whoami /user` — Muestra el identificador de seguridad (SID) de la cuenta y del equipo para verificar que ambas máquinas tienen distinto DNI interno.
+- `ncpa.cpl` / `ipconfig /all` — Abre las propiedades de red o muestra por consola la IP, máscara, puerta de enlace, DNS, DHCP y dirección MAC.
+- `Get-NetRoute -DestinationPrefix 0.0.0.0/0` — Consulta la tabla de rutas para comprobar que el siguiente salto (*NextHop*) hacia Internet es la puerta de enlace (`192.168.100.1`).
+- `nslookup www.google.es` — Verifica que el servidor DNS configurado (`10.239.3.7`) resuelve nombres de dominio a direcciones IP.
+- `Set-NetConnectionProfile -InterfaceAlias "Ethernet" -NetworkCategory Private` — Cambia el perfil de red de Pública a Privada (también hecho desde *Configuración → Red e Internet*).
+- `wf.msc` / `New-NetFirewallRule` — Crea una regla de entrada en el firewall de Windows que permite únicamente solicitudes de eco ICMPv4 (*ping*) en el perfil **Privado**.
+- `ping <IP>` — Comprueba la conectividad bidireccional entre cliente (`192.168.100.4`) y servidor (`192.168.100.10`) con 0% de paquetes perdidos y verifica antes del Paso 8 que `192.168.100.10` está libre.
+- `arp -a` — Muestra la tabla ARP local que relaciona las direcciones IP de los vecinos de red con sus direcciones MAC físicas.
+
+🛠️ **Qué he hecho**
+1. Comprobé el tamaño de los archivos `B1-W11-SRV.ova` y `B1-W11-CLI.ova` en la carpeta `Limpio` para asegurar que estaban íntegros, arranqué OBS y me presenté mostrando mi identidad.
+2. En VirtualBox (*Administrador de red → Redes NAT*), creé antes de importar la red `B1_LAB` con prefijo IPv4 `192.168.100.0/24` y DHCP activado.
+3. Importé `B1-W11-SRV.ova` y `B1-W11-CLI.ova` de uno en uno marcando obligatoriamente la opción **«Generar nuevas direcciones MAC para todos los adaptadores de red»**.
+4. Configuré el *Adaptador 1* de ambas VM conectado a **Red NAT** (`B1_LAB`) con el cable conectado, apunté sus MAC (`08-00-27-D9-5F-30` y `08-00-27-A9-AE-3C`) y tomé con las máquinas apagadas las instantáneas `B1.16a Cole 00 Importadas` *(o `Casa` según corresponda)*.
+5. Inicié sesión en ambas con el usuario `b1-w11-srv`, comprobé sus nombres de equipo (`b1-w11-srv` y `b1-w11-cli`), sus SID distintos (`whoami /user`) y anoté todos sus parámetros de red mediante `ipconfig /all`.
+6. Verifiqué la ruta por defecto (`Get-NetRoute`) y la resolución de nombres (`nslookup www.google.es`) desde `b1-w11-cli`.
+7. Cambié el perfil de red a **Red privada** en ambas máquinas, creé en el firewall (`wf.msc`) la regla de entrada `LAB Ping entrante (ICMPv4)` solo para perfil privado, comprobé el `ping` en ambos sentidos con 0% de pérdida y revisé la tabla `arp -a`.
+8. Comprobé que `192.168.100.10` estaba libre y configuré esa IP fija en `b1-
+
 🔗 **Enlaces**
 - Vídeo de esta fase: https://youtu.be/AOq68qSe9gc?si=oDvP9PX2BBX7xEHH
 - Playlist: B1_Entorno
