@@ -30,6 +30,10 @@ Montar dos máquinas virtuales con Windows 11 Pro en VirtualBox a partir de una 
 | Servidor DHCP          | No aplica (IP estática; DHCP habilitado: no) | `No aplica (IP estática; DHCP habilitado: no) |     |
 | Dirección física (MAC) | `08-00-27-F2-2F-E4`                          | 08-00-27-91-1A-B9                             |     |
 
+![W11-SRV](Pasted%20image%2020261204122355.png)
+
+
+![W11-CLI](Pasted%20image%2020261204122415.png)
 
 
 
@@ -41,10 +45,6 @@ Montar dos máquinas virtuales con Windows 11 Pro en VirtualBox a partir de una 
 
 
 
-
-
-![[Pasted image 20261204122355.png]]
-![[Pasted image 20261204122415.png]]
 🛠️ Qué he hecho
 He trabajado sobre la máquina del servidor (`B1-W11-SRV`, con nombre de equipo `W11-SRV` y usuario `b1w11srv`) dentro de VirtualBox en la Red NAT `B1_LAB` (`192.168.100.0/24`). Revisé la configuración inicial con `ipconfig /all`, desactivé DHCP en la interfaz `Ethernet`, eliminé la configuración IP anterior, asigné la IP estática `192.168.100.10/24` y la ruta por defecto hacia `192.168.100.1`, configuré los servidores DNS `1.1.1.1` y `8.8.8.8`, comprobé la resolución con `nslookup` y verifiqué los `ping` antes de preparar las instantáneas finales (`B1.16a Cole Red OK`).
 
